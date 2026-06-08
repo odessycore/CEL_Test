@@ -1,0 +1,21 @@
+services:
+  weather-tracker:
+    build: .
+    image: weather-tracker
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist the SQLite datastore across restarts.
+      - weather-data:/data
+      # Mount the config so it can be edited without rebuilding the image.
+      - ./config.json:/app/config.json:ro
+    environment:
+      # Override config.json values here if desired, e.g.:
+      # LAT: "39.7456"
+      # LON: "-97.0892"
+      # POLL_INTERVAL_MINUTES: "60"
+      DB_PATH: /data/forecasts.db
+    restart: unless-stopped
+
+volumes:
+  weather-data:
